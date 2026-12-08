@@ -1,0 +1,200 @@
+/*
+ * MLAYA design tokens — the single source of truth for colour, type, radius,
+ * spacing utilities and motion. Imported by every MLAYA prototype's index.css.
+ * Change a value here and the whole site follows.
+ */
+
+@theme {
+  /* ── Brand palette (derived from the official logo + user manual) ── */
+  --color-forest: #345544;        /* Primary — brand, primary buttons */
+  --color-forest-hover: #2b4839;
+  --color-forest-dark: #203c30;   /* Dark sections, footer */
+  --color-forest-ink: #172d23;    /* Pressed state on dark */
+  --color-sage: #96a174;          /* Subtle fills, illustration */
+  --color-sage-soft: #e6e8d6;     /* Sage tint background */
+  --color-sand: #dba458;          /* Tourism highlight */
+  --color-sand-soft: #f3e2c2;
+  --color-sunset: #d96e10;        /* Accent — sparing, non-text or large text */
+  --color-sunset-text: #a4500a;   /* Accent when used as small text (AA on ivory) */
+  --color-ivory: #f4efdd;         /* Branded section background */
+  --color-surface: #fcfbf7;       /* Cards, clean content areas */
+  --color-ink: #202820;           /* Primary text */
+  --color-muted: #5d6a61;         /* Secondary text (AA on ivory + surface) */
+  --color-earth: #51452f;         /* Heritage accent */
+  --color-stone: #dde2d9;         /* Borders, dividers */
+  --color-stone-strong: #c3cbbf;
+
+  /* On dark (forest-dark) */
+  --color-on-dark: #f4efdd;
+  --color-on-dark-muted: #c2ccbf;
+  --color-on-dark-line: #3a5a4b;
+
+  /* ── Semantic (interface status — NOT weather warning levels) ── */
+  --color-success: #2f6b47;
+  --color-success-soft: #e2efe5;
+  --color-info: #2c5d7c;
+  --color-info-soft: #e1ecf2;
+  --color-warning: #8a5a00;
+  --color-warning-soft: #f7ebcf;
+  --color-error: #b3261e;
+  --color-error-soft: #f8e3e1;
+  --color-disabled: #a7ada5;
+  --color-disabled-soft: #eceee9;
+  --color-focus: #c4610c;
+
+  /* ── Weather visualisation (illustrative diagrams only; always labelled) ── */
+  --color-wx-precip: #3e7cb1;
+  --color-wx-temp-cool: #5a8fb8;
+  --color-wx-temp-warm: #c8553d;
+  --color-wx-wind: #5f8a73;
+  --color-wx-wave: #2e6f8e;
+  --color-wx-cloud: #8e989c;
+  --color-wx-timeline: #345544;
+  --color-wx-fresh: #2f6b47;
+  --color-wx-stale: #8a5a00;
+  --color-wx-offline: #62675f;
+
+  /* ── Typography ── */
+  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --text-display: clamp(2.375rem, 1.6rem + 3.3vw, 4.5rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.025em;
+  --text-display--font-weight: 700;
+
+  --text-h1: clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem);
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 700;
+
+  --text-h2: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.018em;
+  --text-h2--font-weight: 700;
+
+  --text-h3: clamp(1.375rem, 1.25rem + 0.5vw, 1.875rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h3--font-weight: 600;
+
+  --text-h4: clamp(1.125rem, 1.08rem + 0.2vw, 1.375rem);
+  --text-h4--line-height: 1.3;
+  --text-h4--font-weight: 600;
+
+  --text-lead: clamp(1.0625rem, 1.02rem + 0.2vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.4;
+  --text-caption--font-weight: 500;
+
+  /* ── Radius ── */
+  --radius-control: 8px;
+  --radius-button: 10px;
+  --radius-card: 14px;
+  --radius-panel: 22px;
+
+  /* ── Elevation (used sparingly) ── */
+  --shadow-raise: 0 1px 2px rgb(32 40 32 / 0.06), 0 2px 8px rgb(32 40 32 / 0.05);
+  --shadow-float: 0 12px 32px -8px rgb(32 60 48 / 0.22), 0 2px 6px rgb(32 40 32 / 0.08);
+  --shadow-device: 0 40px 80px -24px rgb(32 60 48 / 0.35), 0 8px 20px -8px rgb(32 40 32 / 0.2);
+
+  /* ── Motion ── */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ── Breakpoints (mobile-first) ── */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;   /* 768  tablet  */
+  --breakpoint-lg: 64rem;   /* 1024 desktop */
+  --breakpoint-xl: 80rem;   /* 1280 */
+  --breakpoint-2xl: 90rem;  /* 1440 wide    */
+}
+
+/* Layout utilities: container widths, gutters and section rhythm. */
+@utility container-site {
+  width: 100%;
+  max-width: calc(1280px + 2 * clamp(1rem, 4vw, 4rem));
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 4rem);
+}
+
+@utility container-wide {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 3rem);
+}
+
+@utility container-prose {
+  width: 100%;
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+@utility section-y {
+  padding-block: clamp(3rem, 1.6rem + 6vw, 7.5rem);
+}
+
+@utility measure {
+  max-width: 68ch;
+}
+
+@utility focus-ring {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-sand-soft);
+    color: var(--color-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
