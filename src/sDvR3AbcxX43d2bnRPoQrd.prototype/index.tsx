@@ -67,24 +67,40 @@ const FRAME_START_PATH: Record<string, string> = {
 }
 
 export default function MlayaWebsite({ start }: Props) {
-  const [path, setPath] = useState(() => (start && FRAME_START_PATH[start]) || '/')
-  const [hash, setHash] = useState<{ id: string; n: number } | null>(null)
+  const canvasPath = /^\/(?:frames|prototypes)\//.test(window.location.pathname)
+  const address = () => ({
+    path: window.location.pathname,
+    hash: window.location.hash.slice(1),
+  })
+  const [location, setLocation] = useState(() => canvasPath || start
+    ? { path: (start && FRAME_START_PATH[start]) || '/', hash: '' }
+    : address())
+
   const navigate = useCallback((to: string) => {
-    // "/features/destinations#spots" → route + in-page anchor.
-    const [p, h] = to.split('#')
-    if (p) setPath(p)
-    setHash(h ? { id: h, n: Date.now() } : null)
-  }, [])
-
-  // ScrollToTop, or to the anchor when the link carried one.
-  useEffect(() => {
-    if (hash) {
-      requestAnimationFrame(() => document.getElementById(hash.id)?.scrollIntoView({ block: 'start' }))
-    } else {
-      window.scrollTo({ top: 0, behavior: 'auto' })
+    const url = new URL(to, window.location.origin)
+    if (!canvasPath && url.href !== window.location.href) {
+      window.history.pushState(null, '', url.pathname + url.search + url.hash)
     }
-  }, [path, hash])
+    setLocation({ path: url.pathname, hash: url.hash.slice(1) })
+  }, [canvasPath])
 
+  useEffect(() => {
+    if (canvasPath) return
+    const sync = () => setLocation(address())
+    window.addEventListener('popstate', sync)
+    return () => window.removeEventListener('popstate', sync)
+  }, [canvasPath])
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const section = location.hash && document.getElementById(location.hash)
+      if (section) section.scrollIntoView({ block: 'start' })
+      else window.scrollTo({ top: 0, behavior: 'auto' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [location])
+
+  const { path } = location
   const router = useMemo(() => ({ path, navigate }), [path, navigate])
   return <RouterProvider value={router}>{renderRoute(path)}</RouterProvider>
 }

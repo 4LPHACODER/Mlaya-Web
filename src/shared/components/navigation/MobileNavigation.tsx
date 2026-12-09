@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ChevronDown, Download, X } from 'lucide-react'
+import { ChevronDown, X } from 'lucide-react'
 import { Link, useRouter } from '../../router/Router'
 import { primaryNav, isActive } from '../../config/navigation'
 import { siteConfig } from '../../config/site'
 import { Logo } from '../product/Logo'
+import { AndroidIcon } from '../ui/AndroidIcon'
 import { Button } from '../ui/Button'
 import { cn } from '../../utils/cn'
 
@@ -181,7 +182,7 @@ export function MobileNavigation({ open, onClose }: { open: boolean; onClose: ()
             </nav>
 
             <div className="shrink-0 border-t border-stone bg-ivory px-4 py-4 sm:px-6">
-              <Button to="/download" fullWidth size="lg" iconLeft={<Download aria-hidden className="size-5" />}>
+              <Button to="/download" fullWidth size="lg" iconLeft={<AndroidIcon className="size-5" />}>
                 Download for Android
               </Button>
               <p className="mt-3 text-center text-caption text-muted">{siteConfig.tagline}</p>

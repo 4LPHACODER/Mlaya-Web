@@ -1,3 +1,4 @@
+import { ForecastPaper } from '../shared/components/research/ForecastPaper'
 import React, { useMemo } from 'react'
 import { ArrowRight, BarChart3, CloudSun, Wind, MapPin, ChartNoAxesCombined, WifiOff, Server, Users, FlaskConical, BookOpen, Download, LayoutGrid } from 'lucide-react'
 import { SiteLayout } from '../shared/components/layout/SiteLayout'
@@ -171,7 +172,7 @@ function AboutHome() {
               MLAYA is being developed through a research process that, according to the project brief, includes beneficiary consultation, requirements gathering,
               application development, algorithm experimentation, software quality evaluation, and testing and refinement.
             </p>
-            <p className="mt-4 text-small text-muted">Dates, participant numbers and evaluation results have not been supplied, so none are shown.</p>
+            <p className="mt-4 text-small text-muted">The forecasting benchmark reports the arrival dataset and model evaluation results. <Link className="font-semibold text-forest underline" to="/about/research#paper">Read the research paper</Link>.</p>
           </div>
           <nav aria-label="Learn more" className="lg:col-span-6 lg:col-start-7">
             <h3 className="text-caption font-semibold uppercase tracking-[0.08em] text-muted">Learn more</h3>
@@ -280,30 +281,31 @@ function Research() {
     { id: 'api', t: 'A · Weather API optimisation', b: 'Reduce unnecessary external API requests while keeping weather data appropriately fresh.' },
     { id: 'ttl', t: 'B · TTL-based caching', b: 'Keep retrieved data for a defined validity period and reuse it while valid. Expired weather data must never be presented as current.' },
     { id: 'rf', t: 'C · Random Forest cache-hit prediction', b: 'Investigates whether machine learning can predict cache-hit behaviour to support cache management. Model inputs, dataset, hyperparameters, metrics and production status are not published.' },
-    { id: 'forecast', t: 'D · Tourist arrival forecasting', b: 'A separate analytical capability for visitor-demand estimates. Its model is not documented and is not assumed to be Random Forest.' },
+    { id: 'forecast', t: 'D · Tourist arrival forecasting', b: 'A separate analytical capability for visitor-demand estimates. The research benchmark compares twelve forecasting families on Tandag City’s arrival record. The model used in the app remains unconfirmed.' },
     { id: 'quality', t: 'E · Software quality evaluation', b: 'The app’s quality is evaluated with an instrument covering characteristics such as functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability and portability. The instrument and its results have not been supplied; using a framework is not a certification.' },
   ]
   return (
     <>
       <PageHero path="/about/research" title="Research-driven technology for tourism planning." lead="MLAYA’s research explores weather information retrieval, caching, machine-learning-assisted cache prediction, tourism forecasting and mobile application quality." />
-      <section className="section-y bg-surface">
+      <ForecastPaper />
+      <section aria-labelledby="caching-study-title" className="section-y bg-surface">
         <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
-            <p className="font-display text-h4 text-forest-dark">
+            <h2 id="caching-study-title" className="text-h3 text-forest-dark">
               “MLAYA: Performance Evaluation of a TTL-Based Caching Algorithm with Random Forest Cache-Hit Prediction for API Optimization in a Mobile Weather Application
               for Tandag City Tourist Destinations.”
-            </p>
+            </h2>
             <ul className="mt-10 border-t border-stone">
               {areas.map((a) => (
                 <li key={a.id} id={a.id} className="scroll-mt-24 border-b border-stone py-6">
-                  <h2 className="text-h4">{a.t}</h2>
+                  <h3 className="text-h4">{a.t}</h3>
                   <p className="mt-2 text-muted">{a.b}</p>
+                  {a.id === 'forecast' && <Link to="#paper" className="mt-2 inline-block font-semibold text-forest underline">See the forecasting benchmark</Link>}
                 </li>
               ))}
             </ul>
           </div>
           <aside className="flex flex-col gap-6 lg:col-span-4 lg:col-start-9">
-            <EmptyState icon={BarChart3} title="Research results not yet published" body="Tables and charts will appear only with verified results and a cited source document. No figures are shown until then." />
             <div className="rounded-[var(--radius-card)] border border-stone p-5">
               <h2 className="font-semibold">Try the concepts</h2>
               <p className="mt-1 text-small text-muted">The Technology page has a TTL cache simulation and the Random Forest concept diagram.</p>
@@ -311,10 +313,14 @@ function Research() {
                 Open Technology &amp; Research <ArrowRight aria-hidden className="size-4" />
               </Link>
             </div>
-            <p className="text-small text-muted">No public research documents have been approved for download yet.</p>
           </aside>
         </div>
       </section>
+      <aside className="section-y bg-surface">
+        <div className="container-site">
+          <EmptyState icon={BarChart3} title="Caching research results not yet published" body="Results for TTL caching and Random Forest cache-hit prediction are pending." />
+        </div>
+      </aside>
     </>
   )
 }

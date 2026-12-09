@@ -1,3 +1,4 @@
+import { paperMeta } from './research/forecastPaper'
 import { articles } from './docs/articles'
 import { faqItems } from './faq'
 import { issues } from './troubleshooting'
@@ -7,11 +8,14 @@ import { issues } from './troubleshooting'
  * Built once in memory — no server, no external library. Results are plain
  * text; highlighting splits strings into parts (no HTML injection).
  */
-export type SearchEntry = { id: string; kind: 'Guide' | 'FAQ' | 'Troubleshooting' | 'Download'; title: string; section?: string; to: string; text: string; keywords: string }
+export type SearchEntry = { id: string; kind: 'Guide' | 'FAQ' | 'Troubleshooting' | 'Download' | 'Research'; title: string; section?: string; to: string; text: string; keywords: string }
 
 const join = (...parts: (string | string[] | undefined)[]) => parts.flat().filter(Boolean).join(' ')
 
 export const searchIndex: SearchEntry[] = [
+  { id: 'tourist-arrivals-paper', kind: 'Research', title: paperMeta.title, to: '/about/research#paper',
+    text: 'Tandag City monthly tourist arrivals, model accuracy and computational cost. Accepted manuscript, ICMLDE 2026.',
+    keywords: paperMeta.keywords.join(' ') },
   ...articles.flatMap((a) => [
     { id: a.id, kind: 'Guide' as const, title: a.title, to: a.path, text: a.description, keywords: a.keywords.join(' ') },
     ...a.sections.map((s) => ({

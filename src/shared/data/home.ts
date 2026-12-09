@@ -203,3 +203,10 @@ export const technicalNote = {
   title: 'Research-oriented API optimisation',
   body: 'The project evaluates TTL-based caching and Random Forest cache-hit prediction for API optimisation. These are subjects of evaluation, not a claim of deployed performance gains.',
 }
+
+export const arrivalSteps = [
+  { id: 'demand', tab: 'Demand', name: 'Visitor-demand awareness', body: 'See how arrivals rise and fall each month and where the latest recorded month sits against the average.', icon: ChartNoAxesCombined },
+  { id: 'estimate', tab: 'Estimate', name: 'Read the estimate', body: 'Past records, the forecast boundary and how far estimates typically miss.', icon: ChartLine },
+  { id: 'season', tab: 'Season', name: 'Compare the season', body: 'This year against last year, month by month.', icon: CalendarRange },
+  { id: 'plan', tab: 'Plan', name: 'Plan operations', body: 'Turn quieter, typical and busier months into staffing, supply and facility prompts.', icon: ClipboardList },
+] as const

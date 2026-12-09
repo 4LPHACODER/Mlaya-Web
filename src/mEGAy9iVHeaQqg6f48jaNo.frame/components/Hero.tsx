@@ -1,6 +1,7 @@
 import React from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, CloudSun, Download, MapPin, ChartLine, Clock } from 'lucide-react'
+import { ArrowRight, CloudSun, MapPin, ChartLine, Clock } from 'lucide-react'
+import { AndroidIcon } from '../../shared/components/ui/AndroidIcon'
 import { Button } from '../../shared/components/ui/Button'
 import { PhoneMockup } from '../../shared/components/product/PhoneMockup'
 import { ApplicationScreenshot } from '../../shared/components/product/ApplicationScreenshot'
@@ -31,7 +32,7 @@ export function Hero({ showAnnotations = true }: { showAnnotations?: boolean }) 
             for more informed tourism experiences and resort planning in Tandag City.
           </motion.p>
           <motion.div {...enter(0.12)} className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Button to="/download" size="lg" iconLeft={<Download aria-hidden className="size-5" />}>
+            <Button to="/download" size="lg" iconLeft={<AndroidIcon className="size-5" />}>
               Download for Android
             </Button>
             <Button to="/features" size="lg" variant="outline" iconRight={<ArrowRight aria-hidden className="size-4" />}>

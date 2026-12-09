@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Download, Menu } from 'lucide-react'
+import { Menu } from 'lucide-react'
 import { Link, useRouter } from '../../router/Router'
 import { primaryNav, isActive } from '../../config/navigation'
 import { Logo } from '../product/Logo'
+import { AndroidIcon } from '../ui/AndroidIcon'
 import { Button } from '../ui/Button'
 import { NavigationDropdown, ActiveBar } from './NavigationDropdown'
 import { MobileNavigation } from './MobileNavigation'
@@ -78,7 +79,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button to="/download" size="sm" iconLeft={<Download aria-hidden className="size-4" />} className="hidden sm:inline-flex">
+          <Button to="/download" size="sm" iconLeft={<AndroidIcon className="size-4" />} className="hidden sm:inline-flex">
             Download App
           </Button>
           <button

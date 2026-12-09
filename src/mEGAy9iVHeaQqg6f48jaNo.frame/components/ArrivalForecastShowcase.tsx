@@ -1,108 +1,165 @@
-import React from 'react'
-import { Info } from 'lucide-react'
-import { planningUses } from '../../shared/data/home'
-import { TextLink } from '../../shared/components/ui/TextLink'
+import React, { useCallback, useId, useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { TourismPlanningIntro } from './tourism-planning/TourismPlanningIntro'
+import { TourismFeatureNavigator, featureIcons, panelId, tabId } from './tourism-planning/TourismFeatureNavigator'
+import { ConceptLabel, LaptopMockup, SmartphoneMockup } from './tourism-planning/DeviceFrames'
+import {
+  ArrivalForecastDashboard,
+  OperationalPlanningDashboard,
+  SeasonalIntelligenceDashboard,
+  VisitorDemandDashboard,
+} from './tourism-planning/MobileDashboards'
+import { LaptopDashboard } from './tourism-planning/LaptopDashboard'
+import {
+  DEFAULT_DEMAND_MONTH,
+  DEFAULT_PLAN_MONTH,
+  initialState,
+  tourismModel as model,
+  type FeatureId,
+  type ForecastPeriod,
+  type SeasonMode,
+  type TourismState,
+} from './tourism-planning/tourismPlanningModel'
 
 /**
- * Arrival estimates for resort owners. No verified forecast output or owner
- * screenshot has been supplied, so the visual is an explicitly labelled
- * schematic — shapes only, no numbers, no dates.
+ * Homepage · Intelligent Tourism Planning.
+ *
+ * Layout stability: the stage is one persistent tab panel. Device sizes come only from the
+ * grid track widths (fixed fractions) and fixed aspect ratios — laptop screen 16:10, phone
+ * 9:19.5 — so switching features changes content, never device size or position. All four
+ * feature descriptions occupy the same grid cell, reserving the height of the longest one.
  */
 export function ArrivalForecastShowcase() {
-  return (
-    <section id="arrivals" aria-labelledby="arrivals-title" className="section-y scroll-mt-20 bg-surface">
-      <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-5">
-          <p className="text-small font-semibold tracking-[0.06em] text-sunset-text">INTELLIGENT TOURISM PLANNING</p>
-          <h2 id="arrivals-title" className="mt-3 text-h2 text-forest-dark">
-            Plan ahead for changing visitor demand.
-          </h2>
-          <p className="measure mt-4 text-lead text-muted">
-            MLAYA introduces tourist arrival estimates to help resort owners prepare for potential changes in visitor demand and make more informed
-            operational decisions.
-          </p>
-          <ul className="mt-8 grid gap-x-6 gap-y-4 sm:grid-cols-2">
-            {planningUses.map((u) => (
-              <li key={u.text} className="flex gap-3 text-ink">
-                <u.icon aria-hidden strokeWidth={1.75} className="mt-0.5 size-5 shrink-0 text-forest" />
-                {u.text}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8 flex gap-3 border-l-2 border-info bg-info-soft p-4">
-            <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-info" />
-            <p className="text-small text-ink">
-              Tourist arrival estimates support planning and are not guaranteed visitor counts or reservations. City-wide estimates do not represent
-              an individual resort unless resort-level forecasts are specifically supported by the application.
-            </p>
-          </div>
-          <TextLink to="/docs/resort-owner-guide" arrow className="mt-8">
-            Explore the Resort Owner Guide
-          </TextLink>
-        </div>
+  const prefix = useId().replace(/:/g, '')
+  const titleId = `${prefix}-title`
+  const reduce = useReducedMotion()
+  const [state, setState] = useState<TourismState>(initialState)
+  const [calendarMonth, setCalendarMonth] = useState(DEFAULT_PLAN_MONTH)
 
-        <figure className="lg:col-span-6 lg:col-start-7">
-          <div className="rounded-[var(--radius-panel)] border border-stone bg-ivory p-5 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="font-display font-semibold text-ink">How an arrival estimate reads</p>
-              <span className="rounded-[var(--radius-control)] bg-warning-soft px-2 py-1 text-caption text-warning">Illustrative · not MLAYA data</span>
+  const setFeature = useCallback((feature: FeatureId) => setState((s) => ({ ...s, feature })), [])
+  const setObservedMonth = useCallback((observedMonth: string) => setState((s) => ({ ...s, observedMonth })), [])
+  const setForecastPeriod = useCallback((forecastPeriod: ForecastPeriod) => setState((s) => ({ ...s, forecastPeriod })), [])
+  const setForecastMonth = useCallback(
+    (month: string) => setState((s) => ({ ...s, forecastMonthByPeriod: { ...s.forecastMonthByPeriod, [s.forecastPeriod]: month } })),
+    [],
+  )
+  const setSeasonMode = useCallback((seasonMode: SeasonMode) => setState((s) => ({ ...s, seasonMode })), [])
+
+  const fade = reduce ? {} : { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.16, ease: [0.23, 1, 0.32, 1] as const } }
+
+  const phone = (() => {
+    switch (state.feature) {
+      case 'demand':
+        return <VisitorDemandDashboard model={model} month={state.observedMonth ?? DEFAULT_DEMAND_MONTH} />
+      case 'estimate':
+        return (
+          <ArrivalForecastDashboard
+            model={model}
+            period={state.forecastPeriod}
+            month={state.forecastMonthByPeriod[state.forecastPeriod]}
+            onPeriodChange={setForecastPeriod}
+            onMonthChange={setForecastMonth}
+          />
+        )
+      case 'season':
+        return (
+          <SeasonalIntelligenceDashboard
+            model={model}
+            seasonMode={state.seasonMode}
+            onSeasonModeChange={setSeasonMode}
+            calendarMonth={calendarMonth}
+            onCalendarMonthChange={setCalendarMonth}
+          />
+        )
+      case 'plan':
+        return <OperationalPlanningDashboard model={model} month={state.observedMonth ?? DEFAULT_PLAN_MONTH} onMonthChange={setObservedMonth} />
+    }
+  })()
+
+  return (
+    <section id="arrivals" aria-labelledby={titleId} className="section-y scroll-mt-20 overflow-x-clip bg-surface">
+      <div className="container-site flex flex-col gap-8 lg:gap-10">
+        <TourismPlanningIntro
+          titleId={titleId}
+          observationCount={model.summary.observationCount}
+          totalRecorded={model.summary.totalRecorded}
+          familyCount={model.summary.familyCount}
+          coverage={model.summary.coverage}
+        />
+
+        <div className="flex flex-col gap-5">
+          <TourismFeatureNavigator active={state.feature} idPrefix={prefix} onSelect={setFeature} />
+
+          <div
+            id={panelId(prefix)}
+            role="tabpanel"
+            aria-labelledby={tabId(prefix, state.feature)}
+            className="@container rounded-[var(--radius-panel)] bg-ivory p-4 sm:p-6 xl:p-8"
+          >
+            {/* Feature description: all four share one grid cell, so its height is the longest one's. */}
+            <div className="grid">
+              {model.features.map((f) => {
+                const Icon = featureIcons[f.id]
+                const on = f.id === state.feature
+                return (
+                  <div
+                    key={f.id}
+                    aria-hidden={!on}
+                    className={`col-start-1 row-start-1 grid content-start gap-x-10 gap-y-3 @min-[48rem]:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] ${on ? '' : 'invisible'}`}
+                  >
+                    <div className="min-w-0">
+                      <p className="flex items-center gap-2 text-caption font-semibold uppercase tracking-[0.08em] text-muted">
+                        <Icon aria-hidden strokeWidth={1.75} className="size-[18px] text-forest" />
+                        Selected feature
+                      </p>
+                      <h3 className="mt-1.5 text-h3 text-forest-dark">{f.title}</h3>
+                      <p className="mt-1.5 max-w-[68ch] text-ink">{f.summary}</p>
+                    </div>
+                    <p className="self-end border-l-2 border-sand pl-3 text-small text-ink">
+                      <span className="font-semibold">For operators: </span>
+                      {f.takeaway}
+                    </p>
+                  </div>
+                )
+              })}
             </div>
-            <EstimateSchematic />
-            <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-stone-strong/70 pt-5 text-small sm:grid-cols-4">
-              {[
-                ['Area', 'Chosen in app'],
-                ['Period', 'Future period'],
-                ['Last update', 'Shown in app'],
-                ['Uncertainty', 'If shown'],
-              ].map(([k, v]) => (
-                <div key={k}>
-                  <dt className="text-muted">{k}</dt>
-                  <dd className="font-semibold text-ink">{v}</dd>
-                </div>
-              ))}
-            </dl>
+
+            {/* Device stage: laptop ≈70%, phone ≈30%, bottoms aligned. Track widths never depend on content. */}
+            <div className="mt-6 grid items-end gap-8 @min-[60rem]:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] @min-[60rem]:gap-8">
+              <figure className="min-w-0">
+                <figcaption className="mb-3">
+                  <ConceptLabel>Desktop dashboard concept</ConceptLabel>
+                </figcaption>
+                <LaptopMockup label="Desktop dashboard concept" contentKey={state.feature}>
+                  <motion.div key={state.feature} {...fade} className="min-h-full">
+                    <LaptopDashboard
+                      model={model}
+                      state={state}
+                      calendarMonth={calendarMonth}
+                      onObservedMonthChange={setObservedMonth}
+                      onForecastPeriodChange={setForecastPeriod}
+                      onForecastMonthChange={setForecastMonth}
+                      onSeasonModeChange={setSeasonMode}
+                      onCalendarMonthChange={setCalendarMonth}
+                    />
+                  </motion.div>
+                </LaptopMockup>
+              </figure>
+
+              <figure className="mx-auto w-full max-w-[280px] min-w-0 @min-[60rem]:max-w-[250px]">
+                <figcaption className="mb-3">
+                  <ConceptLabel>Mobile dashboard concept</ConceptLabel>
+                </figcaption>
+                <SmartphoneMockup label="Mobile dashboard concept" contentKey={state.feature}>
+                  <motion.div key={state.feature} {...fade} className="flex min-h-0 flex-1 flex-col">
+                    {phone}
+                  </motion.div>
+                </SmartphoneMockup>
+              </figure>
+            </div>
           </div>
-          <figcaption className="mt-3 text-caption font-normal text-muted">
-            Schematic of the elements the manual says an estimate shows. It contains no real or example figures. An actual owner-screen capture will
-            replace it when supplied.
-          </figcaption>
-        </figure>
+        </div>
       </div>
     </section>
-  )
-}
-
-function EstimateSchematic() {
-  return (
-    <svg viewBox="0 0 520 240" role="img" aria-labelledby="schem-title schem-desc" className="mt-6 h-auto w-full">
-      <title id="schem-title">Schematic arrival estimate</title>
-      <desc id="schem-desc">
-        A solid line for past records runs to a vertical boundary marked Forecast boundary; beyond it, a dashed line inside a shaded band marks the
-        estimate period. No values are shown.
-      </desc>
-      {/* baseline + gridlines */}
-      {[50, 100, 150].map((y) => (
-        <line key={y} x1="20" x2="500" y1={y} y2={y} stroke="var(--color-stone-strong)" strokeDasharray="2 4" />
-      ))}
-      <line x1="20" x2="500" y1="200" y2="200" stroke="var(--color-muted)" />
-      {/* forecast region */}
-      <rect x="330" y="20" width="170" height="180" fill="var(--color-sand-soft)" />
-      <line x1="330" x2="330" y1="16" y2="200" stroke="var(--color-earth)" strokeDasharray="4 4" />
-      {/* uncertainty band */}
-      <path d="M330 118 C 370 90, 410 70, 450 92 S 490 120, 500 108 L 500 168 C 480 176, 470 170, 450 152 S 380 160, 330 136 Z" fill="var(--color-sand)" opacity="0.35" />
-      {/* history */}
-      <path
-        d="M20 160 C 50 150, 70 120, 100 130 S 150 170, 180 140 S 230 90, 260 110 S 310 140, 330 127"
-        fill="none"
-        stroke="var(--color-forest)"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-      {/* estimate */}
-      <path d="M330 127 C 370 120, 410 100, 450 122 S 490 140, 500 138" fill="none" stroke="var(--color-sunset)" strokeWidth="3" strokeDasharray="7 6" strokeLinecap="round" />
-      <text x="24" y="226" fontSize="13" fill="var(--color-muted)">Past records</text>
-      <text x="338" y="226" fontSize="13" fill="var(--color-earth)">Estimate period</text>
-      <text x="336" y="36" fontSize="12" fill="var(--color-earth)">Forecast boundary</text>
-    </svg>
   )
 }

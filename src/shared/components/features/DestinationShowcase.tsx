@@ -5,7 +5,7 @@ import { destinationSteps, destinationExtras } from '../../data/home'
 import { PhoneMockup } from '../product/PhoneMockup'
 import { ApplicationScreenshot } from '../product/ApplicationScreenshot'
 import { Button } from '../ui/Button'
-import { cn } from '../../utils/cn'
+import { StepSelector } from '../ui/StepSelector'
 
 /** Search → Explore → Save → Route. Each step is a button that swaps the real screen beside it. */
 export function DestinationShowcase({ initialStep = 'search' }: { initialStep?: string }) {
@@ -47,40 +47,7 @@ export function DestinationShowcase({ initialStep = 'search' }: { initialStep?: 
             Explore tourist destinations, review available weather information, save places of interest, and prepare for your next journey.
           </p>
 
-          <ol aria-label="Destination workflow" className="mt-10 flex flex-col">
-            {destinationSteps.map((s, i) => {
-              const selected = s.id === active
-              return (
-                <li key={s.id}>
-                  <button
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => setActive(s.id)}
-                    className={cn(
-                      'group grid w-full grid-cols-[2.75rem_1fr] gap-4 border-l-2 py-4 pl-4 text-left transition-colors duration-150',
-                      selected ? 'border-forest' : 'border-stone-strong hover:border-sage',
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        'inline-flex size-11 items-center justify-center rounded-full transition-colors duration-150',
-                        selected ? 'bg-forest text-surface' : 'bg-surface text-forest group-hover:bg-sage-soft',
-                      )}
-                    >
-                      <s.icon aria-hidden strokeWidth={1.75} className="size-5" />
-                    </span>
-                    <span className="pt-1">
-                      <span className="flex items-center gap-2 font-display text-lg font-semibold text-ink">
-                        <span className="text-small text-muted">{i + 1}.</span> {s.name}
-                      </span>
-                      <span className={cn('mt-1 block text-small', selected ? 'text-ink' : 'text-muted')}>{s.body}</span>
-                      {selected && s.note && <span className="mt-1 block text-caption text-earth">{s.note}</span>}
-                    </span>
-                  </button>
-                </li>
-              )
-            })}
-          </ol>
+          <StepSelector label="Destination workflow" steps={destinationSteps} active={active} onSelect={setActive} />
 
           <ul className="mt-8 flex flex-col gap-3 border-t border-stone-strong/70 pt-6">
             {destinationExtras.map((x) => (

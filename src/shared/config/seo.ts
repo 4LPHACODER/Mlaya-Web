@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { siteConfig } from './site'
 import { assets } from './assets'
 import { latestRelease } from './releases'
+import { authors, paperMeta, authorProfilesApproved } from '../data/research/forecastPaper'
 
 /**
  * Page metadata for every route: <title>, description, Open Graph, Twitter
@@ -74,7 +75,25 @@ export function usePageMeta(meta: PageMeta) {
 
     // Structured data: WebSite always needs a URL; SoftwareApplication only with a verified release.
     setJsonLd(
-      base && meta.path === '/'
+      base && meta.path === '/about/research'
+        ? {
+            '@context': 'https://schema.org',
+            '@type': 'ScholarlyArticle',
+            '@id': url + '#paper',
+            url: url + '#paper',
+            headline: paperMeta.title,
+            creativeWorkStatus: 'Accepted manuscript',
+            keywords: paperMeta.keywords.join(', '),
+            license: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+            isPartOf: { '@type': 'Periodical', name: 'Procedia Computer Science' },
+            author: authors.map(([name, id]) => ({
+              '@type': 'Person',
+              name,
+              ...(authorProfilesApproved ? { sameAs: `https://orcid.org/${id}` } : {}),
+            })),
+            encoding: { '@type': 'MediaObject', contentUrl: new URL(paperMeta.pdf, base).toString(), encodingFormat: 'application/pdf' },
+          }
+        : base && meta.path === '/'
         ? {
             '@context': 'https://schema.org',
             '@graph': [

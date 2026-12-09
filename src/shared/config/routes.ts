@@ -54,7 +54,7 @@ export const routes = [
   { path: '/about', title: 'About MLAYA', phase: 5, status: 'complete' },
   { path: '/about/project', title: 'Project Background', phase: 5, status: 'complete', parent: '/about' },
   { path: '/about/team', title: 'Development Team', phase: 5, status: 'pending-content', parent: '/about' },
-  { path: '/about/research', title: 'Research and Technology', phase: 5, status: 'complete', parent: '/about' },
+  { path: '/about/research', title: 'Research and Technology', phase: 5, status: 'pending-content', parent: '/about' },
   { path: '/updates', title: 'Updates', phase: 5, status: 'complete' },
   { path: '/updates/announcements', title: 'Announcements', phase: 5, status: 'complete', parent: '/updates' },
   { path: '/updates/changelog', title: 'Changelog', phase: 5, status: 'complete', parent: '/updates' },
