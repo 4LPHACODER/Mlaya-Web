@@ -4,8 +4,12 @@
  */
 export const assets = {
   branding: {
-    /** Official MLAYA logo, as supplied. Never recoloured or redrawn. */
-    logo: 'https://cdn.magicpatterns.com/uploads/oM8gbk2jni2Vs2mMG36uVC/Mlaya_Logo.png',
+    /**
+     * Official MLAYA logo, as supplied (1024² PNG), self-hosted at 512² for its largest
+     * on-screen size (~128 CSS px at 3× density). Never recoloured or redrawn.
+     */
+    logo: '/brand/mlaya-logo-512.jpg',
+    logoWebp: '/brand/mlaya-logo-512.webp',
   },
   manual: {
     /** USER_MANUAL_1.png — About, Help & Offline, Cover (1509 × 1071). */

@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from '../../../shared/router/Router'
 import { formatCount } from './tourismPlanningModel'
 
 export function TourismPlanningIntro({
@@ -40,7 +41,12 @@ export function TourismPlanningIntro({
             </div>
           ))}
         </dl>
-        <p className="mt-2 text-caption font-normal text-muted">Tandag City study record · {coverage}</p>
+        <p className="mt-2 text-caption font-normal text-muted">
+          Tandag City study record · {coverage} ·{' '}
+          <Link to="/about/research#paper" data-research-link className="font-semibold text-forest underline underline-offset-2 hover:text-forest-hover">
+            Read the research paper
+          </Link>
+        </p>
       </div>
     </div>
   )

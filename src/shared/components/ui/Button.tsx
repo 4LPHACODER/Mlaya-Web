@@ -12,6 +12,8 @@ import { cn } from '../../utils/cn'
  *  inverse   — ivory fill for use on forest-dark sections
  *  inverse-outline — bordered, for use on forest-dark sections
  * Pass `to` to render a navigating link; otherwise a <button>.
+ * `elevated` (opt-in) adds a 1px hover lift, a soft shadow and press-scale
+ * feedback; it also makes the button a `group` so icons can react to hover.
  */
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'inverse' | 'inverse-outline'
 export type ButtonSize = 'sm' | 'md' | 'lg'
@@ -23,6 +25,12 @@ type CommonProps = {
   iconLeft?: React.ReactNode
   iconRight?: React.ReactNode
   fullWidth?: boolean
+  elevated?: boolean
+  /**
+   * Opt-in: the label may wrap and the height becomes a minimum. Identical on one line; when the
+   * reader enlarges text (200%) the label wraps inside the button instead of overflowing a phone.
+   */
+  wrap?: boolean
   className?: string
   children: React.ReactNode
 }
@@ -33,13 +41,19 @@ type ButtonAsLink = CommonProps & Omit<React.AnchorHTMLAttributes<HTMLAnchorElem
 export type ButtonProps = ButtonAsButton | ButtonAsLink
 
 export function Button(props: ButtonProps) {
-  const { variant = 'primary', size = 'md', loading, iconLeft, iconRight, fullWidth, className, children, ...rest } = props
+  const { variant = 'primary', size = 'md', loading, iconLeft, iconRight, fullWidth, elevated, wrap, className, children, ...rest } = props
   const classes = cn(
     'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-button)] font-sans font-semibold select-none',
+    // Windows High Contrast / forced colours drops backgrounds: keep every button's shape visible.
+    'forced-colors:border forced-colors:border-solid forced-colors:border-[ButtonText]',
     'transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-[var(--ease-out-strong)]',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
-    'active:translate-y-px',
+    // Focus colour follows --focus-ring-color (set by `focus-scope-dark` on dark sections), else the default focus token.
+    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring-color,var(--color-focus))]',
+    elevated
+      ? 'group hover:-translate-y-px hover:shadow-[var(--shadow-lift)] active:translate-y-0 active:scale-[0.98] active:duration-100 motion-reduce:hover:translate-y-0'
+      : 'active:translate-y-px',
     sizes[size],
+    wrap && cn('h-auto whitespace-normal py-1 text-center', minHeights[size]),
     variants[variant],
     fullWidth && 'w-full',
     'aria-disabled:pointer-events-none aria-disabled:bg-disabled-soft aria-disabled:text-muted aria-disabled:border-stone aria-disabled:shadow-none',
@@ -75,6 +89,8 @@ export function Button(props: ButtonProps) {
     </button>
   )
 }
+
+const minHeights: Record<ButtonSize, string> = { sm: 'min-h-10', md: 'min-h-11', lg: 'min-h-13' }
 
 const sizes: Record<ButtonSize, string> = {
   sm: 'h-10 px-3.5 text-small',

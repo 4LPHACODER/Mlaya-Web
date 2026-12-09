@@ -10,7 +10,7 @@ import { affiliations } from '../../data/team'
 export function Footer() {
   const { social, copyrightHolder, copyrightYear } = siteConfig
   return (
-    <footer className="bg-forest-dark text-on-dark">
+    <footer className="focus-scope-dark bg-forest-dark text-on-dark">
       <div className="container-site pb-10 pt-16 md:pt-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">

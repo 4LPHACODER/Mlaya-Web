@@ -21,7 +21,7 @@ export function AudienceSection() {
 
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {/* Tourists — image-led */}
-          <article aria-labelledby="aud-tourist" className="relative flex min-h-[560px] flex-col overflow-hidden rounded-[var(--radius-panel)] bg-forest-ink">
+          <article aria-labelledby="aud-tourist" className="focus-scope-dark relative flex min-h-[560px] flex-col overflow-hidden rounded-[var(--radius-panel)] bg-forest-ink">
             <img
               src={assets.photos.coast.src}
               alt=""
@@ -43,7 +43,7 @@ export function AudienceSection() {
                   </li>
                 ))}
               </ul>
-              <Button to={tourist.cta.to} variant="inverse" className="mt-8">
+              <Button to={tourist.cta.to} variant="inverse" wrap className="mt-8">
                 {tourist.cta.label}
               </Button>
               <p className="mt-4 text-caption font-normal text-on-dark-muted">Representative image, not a specific destination.</p>
@@ -65,7 +65,7 @@ export function AudienceSection() {
                     </li>
                   ))}
                 </ol>
-                <Button to={owner.cta.to} className="mt-8 self-start">
+                <Button to={owner.cta.to} wrap className="mt-8 self-start">
                   {owner.cta.label}
                 </Button>
               </div>

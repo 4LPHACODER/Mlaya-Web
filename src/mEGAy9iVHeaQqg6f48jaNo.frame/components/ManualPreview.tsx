@@ -69,7 +69,7 @@ export function ManualPreview() {
                 <li key={l.to} className="border-b border-stone-strong/70">
                   <Link to={l.to} className="group flex items-center gap-4 py-4 transition-colors duration-150 hover:bg-surface/60 sm:px-2">
                     <span className="min-w-0 flex-1">
-                      <span className="block font-display text-lg font-semibold text-ink">{l.title}</span>
+                      <span className="block font-display text-lg font-semibold text-ink [overflow-wrap:anywhere]">{l.title}</span>
                       <span className="block text-small text-muted">{l.intro}</span>
                     </span>
                     <ArrowRight aria-hidden className="size-5 shrink-0 text-forest transition-transform duration-150 group-hover:translate-x-1" />
@@ -78,7 +78,7 @@ export function ManualPreview() {
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap items-start gap-3">
-              <Button to="/docs" iconLeft={<BookOpen aria-hidden className="size-4" />}>
+              <Button to="/docs" wrap iconLeft={<BookOpen aria-hidden className="size-4" />}>
                 Read the User Manual
               </Button>
               <ManualDownloadButton />

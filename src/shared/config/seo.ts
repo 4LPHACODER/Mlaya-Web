@@ -70,7 +70,7 @@ export function usePageMeta(meta: PageMeta) {
     setMeta('property', 'og:url', url)
     setMeta('name', 'twitter:card', 'summary')
     setLink('canonical', meta.noindex ? null : url)
-    setLink('icon', assets.branding.logo, { type: 'image/png' })
+    setLink('icon', assets.branding.logo, { type: 'image/jpeg' }) // the logo file is a JPEG
     setLink('apple-touch-icon', assets.branding.logo)
 
     // Structured data: WebSite always needs a URL; SoftwareApplication only with a verified release.

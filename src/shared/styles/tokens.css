@@ -16,6 +16,7 @@
   --color-sand-soft: #f3e2c2;
   --color-sunset: #d96e10;        /* Accent — sparing, non-text or large text */
   --color-sunset-text: #a4500a;   /* Accent when used as small text (AA on ivory) */
+  --color-sunset-soft: #fbe9d9;   /* Tint for sunset-text badges (4.76:1) — was referenced but undefined */
   --color-ivory: #f4efdd;         /* Branded section background */
   --color-surface: #fcfbf7;       /* Cards, clean content areas */
   --color-ink: #202820;           /* Primary text */
@@ -28,6 +29,13 @@
   --color-on-dark: #f4efdd;
   --color-on-dark-muted: #c2ccbf;
   --color-on-dark-line: #3a5a4b;
+
+  /* ── Immersive surfaces (ENHANCING_UI&UX Phase 1) — derived from the forest scale ──
+   * Contrast on forest-night #10231b: on-dark 14.27 · on-dark-muted 9.92 · sand 7.40 · focus-on-dark 7.40 */
+  --color-forest-night: #10231b;      /* Hero base, one step deeper than forest-ink */
+  --color-sand-glow: rgb(219 164 88 / 0.16); /* Pointer light, rim light, radar */
+  --color-surface-raised: #ffffff;    /* Cards resting on ivory */
+  --color-focus-on-dark: #dba458;     /* Focus ring on forest-dark/night (5.41 / 7.40:1); default focus is 2.89:1 there */
 
   /* ── Semantic (interface status — NOT weather warning levels) ── */
   --color-success: #2f6b47;
@@ -55,20 +63,32 @@
   --color-wx-offline: #62675f;
 
   /* ── Typography ── */
-  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-  --text-display: clamp(2.375rem, 1.6rem + 3.3vw, 4.5rem);
+  /* Hero-only editorial size: 44px floor → 100px cap. Also limited by viewport height
+   * (0.6rem + 9.5svh) so the four-line headline and CTAs fit short laptop screens. */
+  /* The 13.75vw caps only bind when the reader enlarges text: at 200% the
+     rem terms double, and "intelligence." must still fit a 320px screen (Phase 6). At default
+     text size the result is unchanged at every width. */
+  --text-hero: clamp(min(2.75rem, 13.75vw), min(1.2rem + 5.2vw, 0.6rem + 9.5svh, 13.75vw), 6.25rem);
+  --text-hero--line-height: 0.98;
+  --text-hero--letter-spacing: -0.035em;
+  --text-hero--font-weight: 700;
+
+  --text-display: min(clamp(2.375rem, 1.6rem + 3.3vw, 4.5rem), 11.875vw);
   --text-display--line-height: 1.04;
   --text-display--letter-spacing: -0.025em;
   --text-display--font-weight: 700;
 
-  --text-h1: clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem);
+  --text-h1: min(clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem), 10.625vw);
   --text-h1--line-height: 1.08;
   --text-h1--letter-spacing: -0.02em;
   --text-h1--font-weight: 700;
 
-  --text-h2: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
+  /* display/h1/h2 vw caps equal each size's default at 320px, so they bind only when the reader
+     enlarges text (a 200% default font size): long words then still fit a phone (Phase 6). */
+  --text-h2: min(clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem), 8.75vw);
   --text-h2--line-height: 1.12;
   --text-h2--letter-spacing: -0.018em;
   --text-h2--font-weight: 700;
@@ -105,10 +125,49 @@
   --shadow-raise: 0 1px 2px rgb(32 40 32 / 0.06), 0 2px 8px rgb(32 40 32 / 0.05);
   --shadow-float: 0 12px 32px -8px rgb(32 60 48 / 0.22), 0 2px 6px rgb(32 40 32 / 0.08);
   --shadow-device: 0 40px 80px -24px rgb(32 60 48 / 0.35), 0 8px 20px -8px rgb(32 40 32 / 0.2);
+  --shadow-lift: 0 12px 28px -12px rgb(16 35 27 / 0.45);     /* Elevated buttons and linked cards */
+  --shadow-stage: 0 60px 120px -40px rgb(16 35 27 / 0.7), 0 18px 36px -18px rgb(0 0 0 / 0.45); /* Hero phones */
 
-  /* ── Motion ── */
+  /* ── Motion ── (mirrored for Framer Motion in src/shared/config/motion.ts) */
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out-strong: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --duration-instant: 100ms;   /* press feedback */
+  --duration-fast: 150ms;      /* hover, colour */
+  --duration-base: 240ms;      /* dropdowns, small moves */
+  --duration-slow: 450ms;      /* reveals */
+  --duration-hero: 700ms;      /* device entrance */
+  --duration-ambient: 48s;     /* background drift */
+  --stagger: 80ms;
+
+  /* Ambient keyframes (transform/opacity only). Consumers pause them off-screen (paused-ambient). */
+  --animate-float: mlaya-float 7s var(--ease-in-out-strong) infinite;
+  --animate-radar-sweep: mlaya-radar-sweep 12s linear infinite;
+  --animate-radar-pulse: mlaya-radar-pulse 4s var(--ease-out-strong) infinite;
+  --animate-contour-drift: mlaya-contour-drift var(--duration-ambient) var(--ease-in-out-strong) infinite alternate;
+  --animate-particles: mlaya-particles 18s var(--ease-in-out-strong) infinite alternate;
+  --animate-particles-slow: mlaya-particles 27s var(--ease-in-out-strong) infinite alternate-reverse;
+
+  @keyframes mlaya-float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -6px, 0); }
+  }
+  @keyframes mlaya-radar-sweep {
+    to { transform: rotate(1turn); }
+  }
+  @keyframes mlaya-radar-pulse {
+    0% { transform: scale(0.6); opacity: 0.55; }
+    100% { transform: scale(1.4); opacity: 0; }
+  }
+  /* Compositor-only drift of the whole contour layer (no per-frame SVG repaint). */
+  @keyframes mlaya-contour-drift {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(-2.5%, 1.5%, 0) scale(1.04); }
+  }
+  @keyframes mlaya-particles {
+    from { transform: translate3d(0, 0, 0); opacity: 0.55; }
+    to { transform: translate3d(-12px, -28px, 0); opacity: 1; }
+  }
 
   /* ── Breakpoints (mobile-first) ── */
   --breakpoint-sm: 40rem;
@@ -119,6 +178,96 @@
 }
 
 /* Layout utilities: container widths, gutters and section rhythm. */
+/*
+ * Web fonts, self-hosted (ENHANCING_UI&UX Phase 7, findings F12/F19/F22). The same variable files Google
+ * Fonts serves (Inter, Plus Jakarta Sans; SIL Open Font License), with the same subsets and unicode
+ * ranges, so rendering is unchanged, but from this origin: no third-party CSS request blocks first paint.
+ * index.html preloads the two Latin files; the others download only if a page uses those characters.
+ */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/inter-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/inter-greek.woff2') format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/*
+ * Metric-matched fallbacks (ENHANCING_UI&UX Phase 3, finding F11). While the web fonts load, text is
+ * set in Arial (or metric-identical Liberation Sans / Helvetica) scaled to the web font's width, so the
+ * swap does not re-wrap lines or move the page. Ratios measured in Chromium on the site's own copy:
+ * size-adjust = web-font width / Arial width; ascent/descent = web-font metric / size-adjust.
+ */
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');
+  font-weight: 100 550;
+  size-adjust: 106.75%;
+  ascent-override: 97.4%;
+  descent-override: 20.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Helvetica Bold');
+  font-weight: 551 900;
+  size-adjust: 101.4%;
+  ascent-override: 102.6%;
+  descent-override: 21.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');
+  font-weight: 100 500;
+  size-adjust: 106.88%;
+  ascent-override: 90.8%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Helvetica Bold');
+  font-weight: 501 900;
+  size-adjust: 101.72%;
+  ascent-override: 95.4%;
+  descent-override: 23.6%;
+  line-gap-override: 0%;
+}
+
 @utility container-site {
   width: 100%;
   max-width: calc(1280px + 2 * clamp(1rem, 4vw, 4rem));
@@ -146,6 +295,65 @@
 
 @utility measure {
   max-width: 68ch;
+}
+
+/* Editorial eyebrow label: 13px, wide tracking, uppercase. Colour is set by the consumer. */
+@utility eyebrow {
+  /* 13px; the 4.0625vw cap (13px at 320px) binds only when text is enlarged on a narrow phone. */
+  font-size: min(0.8125rem, 4.0625vw);
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Dark surfaces: switch the focus ring to a colour that reaches 3:1 there (see --color-focus-on-dark). */
+@utility focus-scope-dark {
+  --focus-ring-color: var(--color-focus-on-dark);
+}
+
+/* Pause ambient animations (set by usePauseOffscreen when off-screen or the tab is hidden). */
+@utility paused-ambient {
+  & *,
+  & {
+    animation-play-state: paused !important;
+  }
+}
+
+/*
+ * Pointer-tracked border highlight for linked cards (capability bar). The card sets --mx/--my
+ * (px, from pointermove); a 1px ring layer shows a forest glow at that point. Static, small
+ * element, so the mask is cheap. Only fine pointers with hover ever see it.
+ */
+@utility pointer-border {
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 0%), rgb(52 85 68 / 0.9), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity var(--duration-base, 240ms) ease;
+    pointer-events: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover::before {
+      opacity: 1;
+    }
+  }
+}
+
+/* Scroll reveals never hide content on paper. */
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 @utility focus-ring {
@@ -176,7 +384,7 @@
     text-wrap: pretty;
   }
   :focus-visible {
-    outline: 2px solid var(--color-focus);
+    outline: 2px solid var(--focus-ring-color, var(--color-focus));
     outline-offset: 2px;
     border-radius: 4px;
   }

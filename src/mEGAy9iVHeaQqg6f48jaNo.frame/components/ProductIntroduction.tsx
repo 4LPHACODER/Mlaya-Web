@@ -26,7 +26,7 @@ export function ProductIntroduction() {
               information that can support more informed decisions.
             </p>
           </div>
-          <dl className="mt-8 grid max-w-lg grid-cols-3 gap-4 border-t border-stone-strong/70 pt-6">
+          <dl className="mt-8 grid max-w-lg grid-cols-3 gap-4 max-[19.9rem]:grid-cols-1 border-t border-stone-strong/70 pt-6">
             {[
               ['Weather', 'Radar, wind, waves, cloud'],
               ['Places', 'Search, save, route'],
@@ -38,7 +38,7 @@ export function ProductIntroduction() {
               </div>
             ))}
           </dl>
-          <TextLink to="/about" arrow className="mt-8">
+          <TextLink to="/about" arrow className="mt-[calc(2rem-9px)] -mb-[9px] py-[9px]">
             Learn more about MLAYA
           </TextLink>
         </div>

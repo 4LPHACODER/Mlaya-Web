@@ -1,0 +1,132 @@
+{
+  "ultrawide-2560": {
+    "lcpMs": 796,
+    "lcpElement": "img",
+    "cls": 0,
+    "domContentLoadedMs": 170,
+    "requests": 13,
+    "shifts": [],
+    "thirdPartyRequests": 1,
+    "bytesByHostKB": {
+      "localhost:4173": 317,
+      "cdn.magicpatterns.com": 246
+    }
+  },
+  "desktop-1920": {
+    "lcpMs": 892,
+    "lcpElement": "img",
+    "cls": 0,
+    "domContentLoadedMs": 237,
+    "requests": 13,
+    "shifts": [],
+    "thirdPartyRequests": 1,
+    "bytesByHostKB": {
+      "localhost:4173": 317,
+      "cdn.magicpatterns.com": 246
+    }
+  },
+  "desktop-1440": {
+    "lcpMs": 804,
+    "lcpElement": "img",
+    "cls": 0,
+    "domContentLoadedMs": 226,
+    "requests": 13,
+    "shifts": [],
+    "thirdPartyRequests": 1,
+    "bytesByHostKB": {
+      "localhost:4173": 460,
+      "cdn.magicpatterns.com": 2078
+    }
+  },
+  "laptop-1366": {
+    "lcpMs": 684,
+    "lcpElement": "img",
+    "cls": 0,
+    "domContentLoadedMs": 190,
+    "requests": 13,
+    "shifts": [],
+    "thirdPartyRequests": 1,
+    "bytesByHostKB": {
+      "localhost:4173": 317,
+      "cdn.magicpatterns.com": 246
+    }
+  },
+  "laptop-1280": {
+    "lcpMs": 528,
+    "lcpElement": "img",
+    "cls": 0,
+    "domContentLoadedMs": 117,
+    "requests": 13,
+    "shifts": [],
+    "thirdPartyRequests": 1,
+    "bytesByHostKB": {
+      "localhost:4173": 317,
+      "cdn.magicpatterns.com": 246
+    }
+  },
+  "tablet-1024": {
+    "lcpMs": 476,
+    "lcpElement": "img",
+    "cls": 0,
+    "domContentLoadedMs": 129,
+    "requests": 13,
+    "shifts": [],
+    "thirdPartyRequests": 1,
+    "bytesByHostKB": {
+      "localhost:4173": 317,
+      "cdn.magicpatterns.com": 246
+    }
+  },
+  "tablet-768": {
+    "lcpMs": 452,
+    "lcpElement": "img",
+    "cls": 0,
+    "domContentLoadedMs": 121,
+    "requests": 13,
+    "shifts": [],
+    "thirdPartyRequests": 1,
+    "bytesByHostKB": {
+      "localhost:4173": 317,
+      "cdn.magicpatterns.com": 246
+    }
+  },
+  "mobile-430": {
+    "lcpMs": 436,
+    "lcpElement": "p",
+    "cls": 0,
+    "domContentLoadedMs": 139,
+    "requests": 12,
+    "shifts": [],
+    "thirdPartyRequests": 1,
+    "bytesByHostKB": {
+      "localhost:4173": 308,
+      "cdn.magicpatterns.com": 246
+    }
+  },
+  "mobile-375": {
+    "lcpMs": 404,
+    "lcpElement": "p",
+    "cls": 0,
+    "domContentLoadedMs": 124,
+    "requests": 12,
+    "shifts": [],
+    "thirdPartyRequests": 1,
+    "bytesByHostKB": {
+      "localhost:4173": 460,
+      "cdn.magicpatterns.com": 1772
+    }
+  },
+  "mobile-320": {
+    "lcpMs": 416,
+    "lcpElement": "p",
+    "cls": 0,
+    "domContentLoadedMs": 146,
+    "requests": 12,
+    "shifts": [],
+    "thirdPartyRequests": 1,
+    "bytesByHostKB": {
+      "localhost:4173": 308,
+      "cdn.magicpatterns.com": 246
+    }
+  }
+}

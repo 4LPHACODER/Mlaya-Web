@@ -1,13 +1,14 @@
 import React from 'react'
 import { CornerDownRight } from 'lucide-react'
 import { challenges } from '../../shared/data/home'
+import { Reveal, RevealGroup, RevealItem } from '../../shared/components/motion/Reveal'
 
 /** Challenge and response, read across each row: the need on the left, the documented MLAYA answer on the right. */
 export function ProblemSolution() {
   return (
     <section aria-labelledby="problems-title" className="section-y bg-surface">
       <div className="container-site">
-        <div className="grid gap-6 lg:grid-cols-12">
+        <Reveal className="grid gap-6 lg:grid-cols-12">
           <h2 id="problems-title" className="text-h2 text-forest-dark lg:col-span-6">
             Tourism planning should be more informed.
           </h2>
@@ -15,15 +16,15 @@ export function ProblemSolution() {
             Four everyday planning problems — and the MLAYA capability documented to help with each. None of them removes the need for judgement or
             official advisories.
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-12 hidden grid-cols-12 gap-8 pb-3 text-caption text-muted md:grid">
           <span className="col-span-5">The challenge</span>
           <span className="col-span-6 col-start-7">How MLAYA responds</span>
         </div>
-        <ol className="border-t border-stone-strong md:mt-0 mt-10">
+        <RevealGroup as="ol" className="border-t border-stone-strong md:mt-0 mt-10">
           {challenges.map((c) => (
-            <li key={c.challenge} className="grid gap-4 border-b border-stone py-8 md:grid-cols-12 md:gap-8">
+            <RevealItem key={c.challenge} className="grid gap-4 border-b border-stone py-8 md:grid-cols-12 md:gap-8">
               <div className="md:col-span-5">
                 <h3 className="text-h4">{c.challenge}</h3>
                 <p className="mt-2 text-muted">{c.body}</p>
@@ -38,9 +39,9 @@ export function ProblemSolution() {
                   <p className="mt-1.5 text-ink">{c.response}</p>
                 </div>
               </div>
-            </li>
+            </RevealItem>
           ))}
-        </ol>
+        </RevealGroup>
       </div>
     </section>
   )

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { ImageOff } from 'lucide-react'
-import type { Screenshot } from '../../data/screenshots'
+import { SCREENSHOT_DIR, SCREENSHOT_WIDTHS, type Screenshot } from '../../data/screenshots'
 import { cn } from '../../utils/cn'
 
 /**
@@ -8,14 +8,22 @@ import { cn } from '../../utils/cn'
  * aspect ratio. Shows a quiet skeleton while loading, an honest message if the
  * file fails, and a "Screenshot pending" state when none exists. `masks` cover
  * personal data with a neutral block.
+ *
+ * Self-hosted screenshots (`file`) are served as AVIF/WebP at several widths;
+ * `sizes` tells the browser how wide the phone screen renders so it picks the
+ * smallest sharp file. The default covers the phone mockups used across the site.
  */
+const srcSet = (file: string, ext: 'avif' | 'webp') => SCREENSHOT_WIDTHS.map((w) => `${SCREENSHOT_DIR}/${file}-${w}.${ext} ${w}w`).join(', ')
+
 export function ApplicationScreenshot({
   screenshot,
   priority,
+  sizes = '(min-width: 1024px) 300px, (min-width: 640px) 280px, 60vw',
   className,
 }: {
   screenshot?: Screenshot | null
   priority?: boolean
+  sizes?: string
   className?: string
 }) {
   const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>('loading')
@@ -38,6 +46,9 @@ export function ApplicationScreenshot({
           <p className="text-caption text-muted">Screenshot couldn’t load</p>
         </div>
       ) : (
+        <picture>
+          {screenshot.file && <source type="image/avif" srcSet={srcSet(screenshot.file, 'avif')} sizes={sizes} />}
+          {screenshot.file && <source type="image/webp" srcSet={srcSet(screenshot.file, 'webp')} sizes={sizes} />}
         <img
           src={screenshot.src}
           alt={screenshot.alt}
@@ -50,8 +61,13 @@ export function ApplicationScreenshot({
           draggable={false}
           onLoad={() => setStatus('loaded')}
           onError={() => setStatus('error')}
-          className={cn('size-full object-cover transition-opacity duration-200', status === 'loaded' ? 'opacity-100' : 'opacity-0')}
+          // Priority (above-the-fold) images paint as soon as they decode — no fade, so LCP is not delayed.
+          className={cn(
+            'size-full object-cover',
+            priority ? undefined : cn('transition-opacity duration-200', status === 'loaded' ? 'opacity-100' : 'opacity-0'),
+          )}
         />
+        </picture>
       )}
       {status === 'loaded' &&
         screenshot.masks?.map((m, i) => (

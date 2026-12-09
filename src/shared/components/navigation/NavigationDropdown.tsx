@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from 'react'
+import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 import { Link, useRouter } from '../../router/Router'
@@ -83,6 +83,9 @@ export function NavigationDropdown({
           'relative inline-flex h-11 items-center gap-1 rounded-[var(--radius-control)] px-3 text-[0.9375rem] font-medium',
           'transition-colors duration-150 hover:bg-sage-soft/60 hover:text-forest-dark',
           active ? 'text-forest-dark' : 'text-muted',
+          // Dark header tone (homepage hero): set by <header data-tone="dark" class="group/header">
+          'group-data-[tone=dark]/header:hover:bg-white/5 group-data-[tone=dark]/header:hover:text-on-dark',
+          active ? 'group-data-[tone=dark]/header:text-on-dark' : 'group-data-[tone=dark]/header:text-on-dark-muted',
         )}
       >
         {label}
@@ -135,6 +138,55 @@ export function NavigationDropdown({
   )
 }
 
+/**
+ * Where the last active bar was on screen. Every route remounts the page (and so the header),
+ * which leaves Framer's layoutId nothing to animate from; this module-level record lets the next
+ * bar FLIP in from the previous one instead.
+ */
+let lastBar: { left: number; width: number; top: number } | null = null
+
+/**
+ * Active-page indicator under a primary nav item: sunset on the light header, sand on the dark
+ * homepage header. Slides and resizes from the previously active item (transform only, 300 ms);
+ * with reduced motion it only fades in.
+ */
 export function ActiveBar() {
-  return <span aria-hidden className="absolute inset-x-3 -bottom-[3px] h-0.5 rounded-full bg-sunset" />
+  const ref = useRef<HTMLSpanElement>(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const read = () => {
+      const r = el.getBoundingClientRect()
+      return { left: r.left, width: r.width, top: r.top }
+    }
+    const now = read()
+    const prev = lastBar
+    lastBar = now
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    // Animate only between items of the same nav row (the header may have been compacted or resized).
+    if (prev && now.width > 0 && Math.abs(prev.left - now.left) > 1 && Math.abs(prev.top - now.top) < 24) {
+      // Web Animations API: native, so no extra bundle cost for a one-off transition.
+      const anim = reduce
+        ? el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150 })
+        : el.animate(
+            [{ transform: `translateX(${prev.left - now.left}px) scaleX(${prev.width / now.width})` }, { transform: 'none' }],
+            { duration: 300, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+          )
+      return () => {
+        lastBar = read()
+        anim.cancel()
+      }
+    }
+    return () => {
+      lastBar = read()
+    }
+  }, [])
+  return (
+    <span
+      ref={ref}
+      aria-hidden
+      data-active-bar
+      className="absolute inset-x-3 -bottom-[3px] h-0.5 origin-left rounded-full bg-sunset group-data-[tone=dark]/header:bg-sand"
+    />
+  )
 }

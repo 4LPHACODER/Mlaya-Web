@@ -57,7 +57,7 @@ export function OfflineAccessSection() {
               </span>
             </p>
           </div>
-          <TextLink to="/docs/offline-access" arrow className="shrink-0">
+          <TextLink to="/docs/offline-access" arrow className="shrink-0 -my-[9px] py-[9px]">
             Learn about Offline Access
           </TextLink>
         </div>

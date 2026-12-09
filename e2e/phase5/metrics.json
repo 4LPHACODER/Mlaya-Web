@@ -1,0 +1,152 @@
+{
+  "ultrawide-2560": {
+    "lcpMs": 3100,
+    "lcpElement": "img",
+    "cls": 0.0003,
+    "domContentLoadedMs": 1570,
+    "requests": 8,
+    "shifts": [],
+    "thirdPartyRequests": 2,
+    "bytesByHostKB": {
+      "localhost:4173": 315,
+      "fonts.googleapis.com": 1,
+      "fonts.gstatic.com": 75,
+      "cdn.magicpatterns.com": 246
+    }
+  },
+  "desktop-1920": {
+    "lcpMs": 1308,
+    "lcpElement": "img",
+    "cls": 0.0006,
+    "domContentLoadedMs": 467,
+    "requests": 8,
+    "shifts": [],
+    "thirdPartyRequests": 2,
+    "bytesByHostKB": {
+      "localhost:4173": 315,
+      "fonts.googleapis.com": 1,
+      "fonts.gstatic.com": 75,
+      "cdn.magicpatterns.com": 246
+    }
+  },
+  "desktop-1440": {
+    "lcpMs": 1592,
+    "lcpElement": "img",
+    "cls": 0.0018,
+    "domContentLoadedMs": 619,
+    "requests": 8,
+    "shifts": [],
+    "thirdPartyRequests": 2,
+    "bytesByHostKB": {
+      "localhost:4173": 350,
+      "fonts.googleapis.com": 1,
+      "fonts.gstatic.com": 75,
+      "cdn.magicpatterns.com": 2078
+    }
+  },
+  "laptop-1366": {
+    "lcpMs": 1452,
+    "lcpElement": "img",
+    "cls": 0.0012,
+    "domContentLoadedMs": 744,
+    "requests": 8,
+    "shifts": [],
+    "thirdPartyRequests": 2,
+    "bytesByHostKB": {
+      "localhost:4173": 315,
+      "fonts.googleapis.com": 1,
+      "fonts.gstatic.com": 75,
+      "cdn.magicpatterns.com": 246
+    }
+  },
+  "laptop-1280": {
+    "lcpMs": 1652,
+    "lcpElement": "img",
+    "cls": 0.0013,
+    "domContentLoadedMs": 795,
+    "requests": 8,
+    "shifts": [],
+    "thirdPartyRequests": 2,
+    "bytesByHostKB": {
+      "localhost:4173": 315,
+      "fonts.googleapis.com": 1,
+      "fonts.gstatic.com": 75,
+      "cdn.magicpatterns.com": 246
+    }
+  },
+  "tablet-1024": {
+    "lcpMs": 1724,
+    "lcpElement": "img",
+    "cls": 0.0011,
+    "domContentLoadedMs": 858,
+    "requests": 8,
+    "shifts": [],
+    "thirdPartyRequests": 2,
+    "bytesByHostKB": {
+      "localhost:4173": 315,
+      "fonts.googleapis.com": 1,
+      "fonts.gstatic.com": 75,
+      "cdn.magicpatterns.com": 246
+    }
+  },
+  "tablet-768": {
+    "lcpMs": 2788,
+    "lcpElement": "img",
+    "cls": 0.0013,
+    "domContentLoadedMs": 1034,
+    "requests": 8,
+    "shifts": [],
+    "thirdPartyRequests": 2,
+    "bytesByHostKB": {
+      "localhost:4173": 315,
+      "fonts.googleapis.com": 1,
+      "fonts.gstatic.com": 75,
+      "cdn.magicpatterns.com": 246
+    }
+  },
+  "mobile-430": {
+    "lcpMs": 1956,
+    "lcpElement": "p",
+    "cls": 0.0006,
+    "domContentLoadedMs": 716,
+    "requests": 7,
+    "shifts": [],
+    "thirdPartyRequests": 2,
+    "bytesByHostKB": {
+      "localhost:4173": 306,
+      "fonts.googleapis.com": 1,
+      "fonts.gstatic.com": 75,
+      "cdn.magicpatterns.com": 246
+    }
+  },
+  "mobile-375": {
+    "lcpMs": 2184,
+    "lcpElement": "p",
+    "cls": 0.0009,
+    "domContentLoadedMs": 869,
+    "requests": 7,
+    "shifts": [],
+    "thirdPartyRequests": 2,
+    "bytesByHostKB": {
+      "localhost:4173": 350,
+      "fonts.googleapis.com": 1,
+      "fonts.gstatic.com": 75,
+      "cdn.magicpatterns.com": 1771
+    }
+  },
+  "mobile-320": {
+    "lcpMs": 1824,
+    "lcpElement": "p",
+    "cls": 0.0014,
+    "domContentLoadedMs": 907,
+    "requests": 7,
+    "shifts": [],
+    "thirdPartyRequests": 2,
+    "bytesByHostKB": {
+      "localhost:4173": 306,
+      "fonts.googleapis.com": 1,
+      "fonts.gstatic.com": 58,
+      "cdn.magicpatterns.com": 246
+    }
+  }
+}

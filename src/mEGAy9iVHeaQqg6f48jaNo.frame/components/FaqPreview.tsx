@@ -12,7 +12,7 @@ export function FaqPreview() {
             Frequently asked questions.
           </h2>
           <p className="mt-4 text-muted">Answers drawn from the official user manual.</p>
-          <TextLink to="/help/faq" arrow className="mt-6">
+          <TextLink to="/help/faq" arrow className="mt-[calc(1.5rem-9px)] -mb-[9px] py-[9px]">
             See all questions
           </TextLink>
         </div>

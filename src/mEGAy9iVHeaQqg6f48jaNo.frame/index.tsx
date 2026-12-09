@@ -16,6 +16,7 @@ import { ApplicationBenefits } from './components/ApplicationBenefits'
 import { ManualPreview } from './components/ManualPreview'
 import { FaqPreview } from './components/FaqPreview'
 import { FinalCta } from './components/FinalCta'
+import { Reveal } from '../shared/components/motion/Reveal'
 
 type Props = Partial<typeof args>
 
@@ -24,21 +25,25 @@ export default function Home(props: Props) {
   usePageMeta(homeMeta)
   return (
     <SiteLayout>
+      {/* Story order (§11.2). Hero and capability bar are never revealed: both are visible on load.
+          ProblemSolution, HowItWorks and ApplicationBenefits stagger their own lists instead. */}
       <Hero showAnnotations={showAnnotations} />
       <CapabilityStrip />
-      <ProductIntroduction />
+      <Reveal><ProductIntroduction /></Reveal>
       <ProblemSolution />
-      <WeatherShowcase initialTab={weatherTab} />
-      <DestinationShowcase initialStep={destinationStep} />
-      <ArrivalForecastShowcase />
-      <OfflineAccessSection />
-      <AudienceSection />
+      {/* Dark section: sand focus rings (the shared component itself is unchanged for its feature page). */}
+      <Reveal className="focus-scope-dark"><WeatherShowcase initialTab={weatherTab} /></Reveal>
+      <Reveal><DestinationShowcase initialStep={destinationStep} /></Reveal>
+      {/* Opacity only: no transform may touch the planning device frames' ancestors. */}
+      <Reveal variant="fade" data-reveal-section="planning"><ArrivalForecastShowcase /></Reveal>
+      <Reveal><OfflineAccessSection /></Reveal>
+      <Reveal><AudienceSection /></Reveal>
       <HowItWorks />
-      <GallerySection />
+      <Reveal><GallerySection /></Reveal>
       <ApplicationBenefits />
-      <ManualPreview />
-      <FaqPreview />
-      <FinalCta />
+      <Reveal><ManualPreview /></Reveal>
+      <Reveal><FaqPreview /></Reveal>
+      <Reveal><FinalCta /></Reveal>
     </SiteLayout>
   )
 }

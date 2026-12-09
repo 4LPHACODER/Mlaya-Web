@@ -4,7 +4,7 @@ import { galleryScreenshots, pendingScreenshotCategories } from '../../shared/da
 
 export function GallerySection() {
   return (
-    <section aria-labelledby="gallery-title" className="section-y bg-forest-dark text-on-dark">
+    <section aria-labelledby="gallery-title" className="focus-scope-dark section-y bg-forest-dark text-on-dark">
       <div className="container-site">
         <div className="max-w-2xl">
           <p className="text-small font-semibold tracking-[0.06em] text-sand">INSIDE THE APPLICATION</p>

@@ -7,17 +7,19 @@ import { PhoneMockup } from '../../shared/components/product/PhoneMockup'
 import { ApplicationScreenshot } from '../../shared/components/product/ApplicationScreenshot'
 import { screenshots } from '../../shared/data/screenshots'
 import { siteConfig } from '../../shared/config/site'
-import { ContourField } from '../../shared/components/features/ContourField'
+import { GeospatialBackground } from './hero/GeospatialBackground'
 
 /**
  * Closing download call to action. Download goes to the Download page, where availability is stated honestly.
  * The phone is shown whole: it sits in its own column, vertically centred, sized by width only
  * (PhoneMockup keeps the screenshot's 1080 × 2460 ratio), so nothing is cropped at any breakpoint.
+ * Bookend (Phase 5): the hero's still ground (atmosphere, grid, contours) returns behind it, and
+ * its buttons use the same `elevated` treatment as the hero's.
  */
 export function FinalCta() {
   return (
-    <section aria-labelledby="cta-title" className="relative overflow-hidden border-b border-on-dark-line bg-forest-dark">
-      <ContourField className="text-on-dark-line" opacity={0.5} />
+    <section aria-labelledby="cta-title" data-bookend className="focus-scope-dark relative isolate overflow-hidden border-b border-on-dark-line">
+      <GeospatialBackground variant="bookend" pointer={null} ambient={false} lightOn={false} />
       <div className="container-site relative grid items-center gap-12 py-16 md:py-20 lg:grid-cols-12 lg:gap-8 lg:py-24">
         <div className="lg:col-span-7">
           <Logo surface="plate" decorative className="w-28 p-1" />
@@ -32,12 +34,14 @@ export function FinalCta() {
               to="/download"
               variant="inverse"
               size="lg"
+              elevated
+              wrap
               iconLeft={<AndroidIcon className="size-5 shrink-0 text-forest" />}
-              className="gap-2.5 shadow-[0_10px_28px_-10px_rgb(0_0_0/0.55)]"
+              className="gap-2.5"
             >
               Download MLAYA for Android
             </Button>
-            <Button to="/docs" variant="inverse-outline" size="lg" iconLeft={<BookOpen aria-hidden className="size-[18px] shrink-0" />} className="gap-2.5">
+            <Button to="/docs" variant="inverse-outline" size="lg" elevated wrap iconLeft={<BookOpen aria-hidden className="size-[18px] shrink-0" />} className="gap-2.5">
               View User Manual
             </Button>
           </div>

@@ -16,7 +16,7 @@ export function DataFreshnessIndicator({ state, updated }: { state: Freshness; u
     <span className={cn('inline-flex items-center gap-1.5 rounded-[var(--radius-control)] px-2 py-1 text-caption', s.box)}>
       <s.icon aria-hidden className="size-3.5" />
       <span className="font-semibold">{s.label}</span>
-      <span className="font-normal opacity-90">· Updated {updated}</span>
+      <span className="font-normal">· Updated {updated}</span>
     </span>
   )
 }

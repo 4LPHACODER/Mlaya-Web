@@ -134,7 +134,7 @@ export function ScreenshotGallery({ items, tone = 'dark' }: { items: Screenshot[
           render: () => (
             <div className="h-full max-h-[80vh]" style={{ aspectRatio: `${s.width} / ${s.height}` }}>
               <div className="size-full overflow-hidden rounded-[var(--radius-card)]">
-                <ApplicationScreenshot screenshot={s} priority />
+                <ApplicationScreenshot screenshot={s} priority sizes="(min-aspect-ratio: 1/1) 36vh, 90vw" />
               </div>
             </div>
           ),
